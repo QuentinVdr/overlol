@@ -60,7 +60,7 @@ async function getPlayerLeaderboardData(kcPlayer: string): Promise<TPlayerLeader
 async function fetchAccountInfo(riotAccount: TRiotAccount): Promise<TPlayerLeaderboard> {
   const log = logger.child('api:leaderboard:fetchAccountInfo');
 
-  const region = riotAccount.region.toLowerCase();
+  const region = riotAccount.region?.toLowerCase() ?? 'euw';
   const url = `https://op.gg/lol/summoners/${region}/${encodeURIComponent(
     riotAccount.riotPseudo,
   )}-${encodeURIComponent(riotAccount.tagLine)}`;
