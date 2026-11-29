@@ -5,35 +5,35 @@ import { TRiotAccount } from '@/types/RiotAccountType';
 
 const kcLecPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC LEC Roster
-  Canna: [{ riotPseudo: 'Katze', tagLine: 'myao', region: 'EUW' }],
-  Yike: [{ riotPseudo: 'KC Yiken', tagLine: '1111', region: 'EUW' }],
-  Kyeahoo: [{ riotPseudo: 'kyeahOOOOOOOOOOO', tagLine: 'FFFFF', region: 'EUW' }],
-  Caliste: [{ riotPseudo: 'KC NEXT ADKING', tagLine: 'EUW', region: 'EUW' }],
-  Busio: [{ riotPseudo: 'basil', tagLine: 'fan', region: 'EUW' }],
+  Canna: [{ riotPseudo: 'Katze', tagLine: 'myao' }],
+  SkewMond: [{ riotPseudo: 'G2 SkewMond', tagLine: '3327' }],
+  Kyeahoo: [{ riotPseudo: 'kyeahOOOOOOOOOOO', tagLine: 'FFFFF' }],
+  Caliste: [{ riotPseudo: 'KC NEXT ADKING', tagLine: 'EUW' }],
+  Busio: [{ riotPseudo: 'basil', tagLine: 'fan' }],
 };
 
 const kcbPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC Blue Roster
-  Tao: [{ riotPseudo: 'xhtao', tagLine: '3100', region: 'EUW' }],
+  Tao: [{ riotPseudo: 'xhtao', tagLine: '3100' }],
   Yukino: [
-    { riotPseudo: 'kaoruko', tagLine: 'kawaii', region: 'EUW' },
-    { riotPseudo: 'Yukino7', tagLine: 'cat', region: 'EUW' },
+    { riotPseudo: 'kaoruko', tagLine: 'kawaii' },
+    { riotPseudo: 'Yukino7', tagLine: 'cat' },
   ],
-  Kamiloo: [{ riotPseudo: 'KC Kamiloo', tagLine: 'FIRE', region: 'EUW' }],
-  Looki: [{ riotPseudo: 'Looki', tagLine: 'KCB', region: 'EUW' }],
-  Prime: [{ riotPseudo: 'KC Prime', tagLine: '6162', region: 'EUW' }],
+  Kamiloo: [{ riotPseudo: 'KC Kamiloo', tagLine: 'FIRE' }],
+  Looki: [{ riotPseudo: 'Looki', tagLine: 'KCB' }],
+  Prime: [{ riotPseudo: 'KC Prime', tagLine: '6162' }],
 };
 
 const kcbsPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC BS Roster
-  Koala: [{ riotPseudo: 'Awful Things', tagLine: 'Koala', region: 'EUW' }],
+  Koala: [{ riotPseudo: 'Awful Things', tagLine: 'Koala' }],
   Oleg: [
-    { riotPseudo: 'OLEG INSEC', tagLine: 'OLEG', region: 'EUW' },
-    { riotPseudo: 'OLEG FULLCLEAR', tagLine: 'CLEAR', region: 'EUW' },
+    { riotPseudo: 'OLEG INSEC', tagLine: 'OLEG' },
+    { riotPseudo: 'OLEG FULLCLEAR', tagLine: 'CLEAR' },
   ],
-  Panda: [{ riotPseudo: 'KC NEXT MIDKING', tagLine: 'PANDA', region: 'EUW' }],
-  Gwen: [{ riotPseudo: 'ttv gwenーnlol', tagLine: 'zeri', region: 'EUW' }],
-  Alaric: [{ riotPseudo: '140 6', tagLine: '2027', region: 'EUW' }],
+  Panda: [{ riotPseudo: 'KC NEXT MIDKING', tagLine: 'PANDA' }],
+  Gwen: [{ riotPseudo: 'ttv gwenーnlol', tagLine: 'zeri' }],
+  Alaric: [{ riotPseudo: '140 6', tagLine: '2027' }],
 };
 
 export const kcPlayersAccountList: { [key: string]: TRiotAccount[] } = {
