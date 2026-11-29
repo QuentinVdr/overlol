@@ -14,30 +14,30 @@
     "db:ci": "mkdir -p .overlay-storage && pnpm db:generate && drizzle-kit migrate"
   },
   "dependencies": {
-    "better-sqlite3": "^12.10.1",
+    "better-sqlite3": "^13.2.0",
     "drizzle-kit": "^0.31.10",
-    "drizzle-orm": "^0.45.2",
-    "next": "16.2.9",
-    "node-cron": "^4.2.1",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "react-hook-form": "^7.79.0"
+    "drizzle-orm": "^0.45.4",
+    "next": "16.4.6",
+    "node-cron": "^4.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@next/eslint-plugin-next": "^16.2.9",
+    "@next/eslint-plugin-next": "^16.4.6",
     "@tailwindcss/postcss": "^4.3.1",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^25.9.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^10.5.0",
-    "eslint-config-next": "16.2.9",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.2.12",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "prettier": "3.8.4",
-    "prettier-plugin-tailwindcss": "^0.8.0",
-    "tailwindcss": "^4.3.1",
-    "typescript": "^6.0.3"
+    "prettier": "3.8.5",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }
