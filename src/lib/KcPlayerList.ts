@@ -23,9 +23,9 @@ const kcbPlayerAccountList: { [key: string]: TRiotAccount[] } = {
 
 const kcbsPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC BS Roster
-  Koala: [{ riotPseudo: 'Awful Things', tagLine: 'Koala' }],
-  Gwen: [{ riotPseudo: 'ttv gwenーnlol', tagLine: 'zeri' }],
-  Alaric: [{ riotPseudo: '140 6', tagLine: '2027' }],
+  // Koala: [{ riotPseudo: 'Awful Things', tagLine: 'Koala' }],
+  // Gwen: [{ riotPseudo: 'ttv gwenーnlol', tagLine: 'zeri' }],
+  // Alaric: [{ riotPseudo: '140 6', tagLine: '2027' }],
 };
 
 export const kcPlayersAccountList: { [key: string]: TRiotAccount[] } = {
