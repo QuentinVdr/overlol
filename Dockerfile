@@ -22,11 +22,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Copy package files and config files first (for better caching)
 COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
-COPY next.config.ts tsconfig.json postcss.config.mjs tailwind.config.* ./
+COPY next.config.ts tsconfig.json postcss.config.mjs ./
 COPY drizzle.config.ts ./
 
-# Copy source code
+# Copy source code and static assets
 COPY src ./src
+COPY public ./public
 
 # Setup database and build application
 RUN corepack enable pnpm && pnpm run db:ci && pnpm run build
@@ -39,10 +40,10 @@ ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN apk add --no-cache curl g++ make python3 && \
+# curl is only here for the compose healthcheck
+RUN apk add --no-cache curl && \
 	addgroup --system --gid 1001 nodejs && \
 	adduser --system --uid 1001 nextjs && \
-	mkdir public && \
 	mkdir .next && \
 	chown nextjs:nodejs .next
 
@@ -50,6 +51,9 @@ RUN apk add --no-cache curl g++ make python3 && \
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+# Player portraits and overlay assets served by next/image and read from disk
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 # Copy database files
 COPY --from=builder --chown=nextjs:nodejs /app/src/db ./src/db
