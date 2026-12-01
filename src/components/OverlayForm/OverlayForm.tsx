@@ -13,28 +13,21 @@ type OverlayFormProps = {
   defaultValues?: TOverlay;
 };
 
+const emptyTeam = () =>
+  Array.from({ length: 5 }, () => ({
+    playerName: '',
+    championName: '',
+    championImage: '',
+    teamName: '',
+  }));
+
 export function OverlayForm({
   onSubmit,
   submitLabel = 'Generate Overlay',
   defaultValues,
 }: Readonly<OverlayFormProps>) {
   const { register, handleSubmit, setValue, getValues, control } = useForm<TOverlay>({
-    defaultValues: {
-      ...(defaultValues || {
-        blueTeam: Array.from({ length: 5 }, () => ({
-          playerName: '',
-          championName: '',
-          championImage: '',
-          teamName: '',
-        })),
-        redTeam: Array.from({ length: 5 }, () => ({
-          playerName: '',
-          championName: '',
-          championImage: '',
-          teamName: '',
-        })),
-      }),
-    },
+    defaultValues: defaultValues ?? { blueTeam: emptyTeam(), redTeam: emptyTeam() },
   });
 
   // useWatch (not the imperative `watch()`) so nested team-array edits reliably re-render this.
@@ -62,7 +55,7 @@ export function OverlayForm({
           </label>
           <select
             id="kcPlayerSpec"
-            className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
             value={kcPlayerSpec?.name ?? ''}
             onChange={(e) => {
               const selected = kcPlayerNameAndTeamList.find((kc) => kc.name === e.target.value);
@@ -80,7 +73,7 @@ export function OverlayForm({
       </div>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         <div className="flex flex-row flex-wrap gap-4">
-          <div className="basis-xl flex grow flex-col gap-2 rounded-2xl border border-blue-600 bg-blue-50 px-5 py-3">
+          <div className="flex grow basis-xl flex-col gap-2 rounded-2xl border border-blue-600 bg-blue-50 px-5 py-3">
             <h2 className={`text-blue-600`}>Blue team</h2>
             <PlayersForm
               register={register}
@@ -90,7 +83,7 @@ export function OverlayForm({
               teamName="blueTeam"
             />
           </div>
-          <div className="basis-xl flex grow flex-col gap-2 rounded-2xl border border-red-600 bg-red-50 px-5 py-3">
+          <div className="flex grow basis-xl flex-col gap-2 rounded-2xl border border-red-600 bg-red-50 px-5 py-3">
             <h2 className={`text-red-600`}>Red team</h2>
             <PlayersForm
               register={register}

@@ -18,7 +18,7 @@ export default async function Overlay({ params }: Readonly<{ params: Promise<{ i
 
   if (!overlay) {
     return (
-      <div className="h-full w-full text-center align-middle text-5xl font-bold leading-[100vh] text-red-500">
+      <div className="h-full w-full text-center align-middle text-5xl leading-[100vh] font-bold text-red-500">
         Overlay not found, id should be wrong
       </div>
     );

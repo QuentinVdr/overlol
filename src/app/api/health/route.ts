@@ -1,37 +1,14 @@
 import { OverlayService } from '@/lib/overlayService';
-import { NextResponse } from 'next/server';
+import { logger } from '@/utils/logger';
+
+const NO_STORE = { 'Cache-Control': 'no-store, must-revalidate' };
 
 export async function GET() {
   try {
-    const stats = OverlayService.getStats();
-
-    return NextResponse.json(
-      {
-        status: 'healthy',
-        timestamp: new Date().toISOString(),
-        database: 'connected',
-        activeOverlays: stats.active,
-      },
-      {
-        headers: {
-          'Cache-Control': 'no-store, must-revalidate',
-        },
-      },
-    );
+    const { active } = OverlayService.getStats();
+    return Response.json({ status: 'healthy', activeOverlays: active }, { headers: NO_STORE });
   } catch (error) {
-    console.error('Health check failed:', error);
-    return NextResponse.json(
-      {
-        status: 'unhealthy',
-        timestamp: new Date().toISOString(),
-        error: 'Database connection failed',
-      },
-      {
-        status: 503,
-        headers: {
-          'Cache-Control': 'no-store, must-revalidate',
-        },
-      },
-    );
+    logger.child('api:health').error('Health check failed', error);
+    return Response.json({ status: 'unhealthy' }, { status: 503, headers: NO_STORE });
   }
 }

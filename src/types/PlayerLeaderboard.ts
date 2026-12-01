@@ -1,8 +1,7 @@
 export type TPlayerLeaderboard = {
   playerName: string;
-  inGameName: string;
-  tagLine: string;
   rank: string;
   lp: number;
-  regionRank: string;
+  /** Ladder position in the region, null when op.gg does not show one */
+  regionRank: number | null;
 };

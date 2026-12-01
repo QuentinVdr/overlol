@@ -1,6 +1,6 @@
 import { kcPlayersAccountList } from '@/lib/KcPlayerList';
 import { TOverlay } from '@/types/OverlayType';
-import { Strings } from '@/utils/stringUtils';
+import { isBlank } from '@/utils/stringUtils';
 import { useMemo, useState } from 'react';
 import { useForm, UseFormSetValue } from 'react-hook-form';
 
@@ -57,12 +57,12 @@ export function CurrentGameFetchForm({ setValue }: Readonly<CurrentGameFetchForm
   const handleSearchMatchOf = async (data: { matchOf: string }) => {
     const matchOf = data.matchOf.trim();
 
-    if (Strings.isBlank(matchOf)) {
+    if (isBlank(matchOf)) {
       return;
     }
 
     const [gameName, tagLine] = matchOf.split('#').map((part) => part.trim());
-    if (Strings.isBlank(gameName) || Strings.isBlank(tagLine)) {
+    if (isBlank(gameName) || isBlank(tagLine)) {
       setError('matchOf', {
         type: 'manual',
         message: 'Format must be gameName#tagLine',
@@ -105,14 +105,14 @@ export function CurrentGameFetchForm({ setValue }: Readonly<CurrentGameFetchForm
       className="flex flex-row items-center gap-4"
       onSubmit={handleMatchOfSubmit(handleSearchMatchOf)}
     >
-      <div className="w-100 flex flex-col">
+      <div className="flex w-100 flex-col">
         <label htmlFor="matchOf" className="pb-1 pl-0.5 text-gray-500">
           Load data from match of :
         </label>
         <input
           id="matchOf"
           type="text"
-          className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
           placeholder="gameName#tagLine"
           {...registerMatchOf('matchOf', {
             pattern: {

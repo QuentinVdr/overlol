@@ -1,26 +1,17 @@
 'use client';
 
 import type { TChampion } from '@/types/ChampionType';
-import { createContext, ReactNode, useContext, useMemo } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 
-type ChampionsContextValue = {
-  champions: TChampion[];
-};
-
-const ChampionsContext = createContext<ChampionsContextValue | undefined>(undefined);
+const ChampionsContext = createContext<TChampion[]>([]);
 
 export function ChampionsProvider({
   champions,
   children,
 }: Readonly<{ champions: TChampion[]; children: ReactNode }>) {
-  const value = useMemo<ChampionsContextValue>(() => ({ champions }), [champions]);
-  return <ChampionsContext.Provider value={value}>{children}</ChampionsContext.Provider>;
+  return <ChampionsContext.Provider value={champions}>{children}</ChampionsContext.Provider>;
 }
 
 export function useChampions(): TChampion[] {
-  const ctx = useContext(ChampionsContext);
-  if (!ctx) {
-    throw new Error('useChampions must be used within a ChampionsProvider');
-  }
-  return ctx.champions;
+  return useContext(ChampionsContext);
 }

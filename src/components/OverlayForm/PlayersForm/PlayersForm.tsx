@@ -23,58 +23,35 @@ export function PlayersForm({
 }: Readonly<PlayersFormProps>) {
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
-  const [showIndicatorAbove, setShowIndicatorAbove] = useState<boolean>(false);
 
-  const handleDragStart = (index: number) => {
-    setDraggedIndex(index);
-  };
-
-  const handleDragEnd = () => {
+  const resetDrag = () => {
     setDraggedIndex(null);
     setDragOverIndex(null);
-    setShowIndicatorAbove(false);
   };
 
   const handleDragOver = (e: DragEvent, index: number) => {
     e.preventDefault();
     if (draggedIndex !== null && draggedIndex !== index) {
       setDragOverIndex(index);
-      // Show indicator above if dragging from below to above
-      setShowIndicatorAbove(draggedIndex > index);
     }
-  };
-
-  const handleDragLeave = () => {
-    setDragOverIndex(null);
-    setShowIndicatorAbove(false);
   };
 
   const handleDrop = (e: DragEvent, dropIndex: number) => {
     e.preventDefault();
 
-    if (draggedIndex === null || draggedIndex === dropIndex) {
-      setDragOverIndex(null);
+    const teamPlayers = getValues(teamName);
+    if (draggedIndex === null || draggedIndex === dropIndex || !teamPlayers) {
+      resetDrag();
       return;
     }
 
-    // Get current values from the form using react-hook-form
-    const teamPlayers = getValues(teamName);
-    if (!teamPlayers) return;
-
-    // Create a new array with the reordered players
+    // Move the dragged player to the drop position
     const players = [...teamPlayers];
-
-    // Remove the dragged player
     const [draggedPlayer] = players.splice(draggedIndex, 1);
-
-    // Insert it at the drop position
     players.splice(dropIndex, 0, draggedPlayer);
-
-    // Update the entire team array at once
     setValue(teamName, players, { shouldDirty: true });
 
-    setDraggedIndex(null);
-    setDragOverIndex(null);
+    resetDrag();
   };
 
   return (
@@ -86,14 +63,15 @@ export function PlayersForm({
           setValue={setValue}
           control={control}
           fieldPrefix={`${teamName}.${i}`}
-          onDragStart={() => handleDragStart(i)}
-          onDragEnd={handleDragEnd}
+          onDragStart={() => setDraggedIndex(i)}
+          onDragEnd={resetDrag}
           onDragOver={(e) => handleDragOver(e, i)}
-          onDragLeave={handleDragLeave}
+          onDragLeave={() => setDragOverIndex(null)}
           onDrop={(e) => handleDrop(e, i)}
           isDragging={draggedIndex === i}
           isDragOver={dragOverIndex === i}
-          showIndicatorAbove={showIndicatorAbove && dragOverIndex === i}
+          // Indicator sits above the row when dragging upwards
+          showIndicatorAbove={draggedIndex !== null && draggedIndex > i}
         />
       ))}
     </div>

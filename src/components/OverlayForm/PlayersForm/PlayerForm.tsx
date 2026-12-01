@@ -44,7 +44,7 @@ export function PlayerForm({
     <div className="relative">
       {isDragOver && (
         <div
-          className={`absolute left-0 right-0 z-10 h-1 rounded-full bg-blue-500 shadow-lg ${
+          className={`absolute right-0 left-0 z-10 h-1 rounded-full bg-blue-500 shadow-lg ${
             showIndicatorAbove ? '-top-1' : '-bottom-1'
           }`}
         ></div>
@@ -59,7 +59,7 @@ export function PlayerForm({
         onDrop={onDrop}
       >
         <div
-          className="px-0.75 cursor-move self-end rounded-lg bg-gray-200 py-1.5 font-extrabold text-gray-600 transition-colors hover:bg-gray-300 hover:text-gray-800"
+          className="cursor-move self-end rounded-lg bg-gray-200 px-0.75 py-1.5 font-extrabold text-gray-600 transition-colors hover:bg-gray-300 hover:text-gray-800"
           title="Drag to reorder"
           aria-label="Drag to reorder"
         >
@@ -72,7 +72,7 @@ export function PlayerForm({
           <input
             id={`team-${fieldPrefix}`}
             type="text"
-            className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
             {...register(`${fieldPrefix}.teamName`)}
           />
         </div>
@@ -83,7 +83,7 @@ export function PlayerForm({
           <input
             id={`player-${fieldPrefix}`}
             type="text"
-            className="grow rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            className="grow rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
             {...register(`${fieldPrefix}.playerName`)}
           />
         </div>

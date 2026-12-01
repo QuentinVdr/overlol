@@ -5,31 +5,13 @@ import { headers } from 'next/headers';
  * @param path - The path to append to the base URL (should start with /)
  * @returns The full URL including protocol and hostname
  */
-export async function getFullUrl(path: string): Promise<string> {
+export async function getFullUrl(path = ''): Promise<string> {
   const headersList = await headers();
-  const host = headersList.get('host');
 
-  // Check for forwarded protocol (useful for production environments behind proxies)
+  // Honour proxy headers in production environments (Coolify, nginx, ...)
   const protocol =
-    headersList.get('x-forwarded-proto') || headersList.get('x-forwarded-ssl') === 'on'
-      ? 'https'
-      : 'http';
+    headersList.get('x-forwarded-proto') ??
+    (headersList.get('x-forwarded-ssl') === 'on' ? 'https' : 'http');
 
-  return `${protocol}://${host}${path}`;
-}
-
-/**
- * Get the base URL (protocol + hostname) in a server component
- * @returns The base URL without any path
- */
-export async function getBaseUrl(): Promise<string> {
-  const headersList = await headers();
-  const host = headersList.get('host');
-
-  const protocol =
-    headersList.get('x-forwarded-proto') || headersList.get('x-forwarded-ssl') === 'on'
-      ? 'https'
-      : 'http';
-
-  return `${protocol}://${host}`;
+  return `${protocol}://${headersList.get('host')}${path}`;
 }

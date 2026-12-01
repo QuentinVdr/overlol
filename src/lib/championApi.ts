@@ -27,42 +27,10 @@ export async function getLatestLolVersion(): Promise<string> {
   return versions[0];
 }
 
-// Types from the API route
-interface ChampionImageData {
-  full: string;
-  sprite: string;
-  group: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-interface ChampionApiData {
-  version: string;
-  id: string;
-  key: string;
-  name: string;
-  title: string;
-  blurb: string;
-  info: {
-    attack: number;
-    defense: number;
-    magic: number;
-    difficulty: number;
-  };
-  image: ChampionImageData;
-  tags: string[];
-  partype: string;
-  stats: Record<string, number>;
-}
-
-interface ChampionsApiResponse {
-  type: string;
-  format: string;
-  version: string;
-  data: Record<string, ChampionApiData>;
-}
+// Only the fields we actually read off the Data Dragon payload
+type ChampionsApiResponse = {
+  data: Record<string, { id: string; key: string; name: string; image: { full: string } }>;
+};
 
 /**
  * Server-side function to fetch the list of champions from a specific LoL version.
@@ -86,19 +54,14 @@ export async function getChampionsByVersion(lolVersion: string): Promise<TChampi
     throw new Error(`Failed to fetch champions for version ${lolVersion}: ${response.status}`);
   }
 
-  const championsData = (await response.json()) as ChampionsApiResponse;
+  const { data } = (await response.json()) as ChampionsApiResponse;
 
-  const champions: TChampion[] = Object.keys(championsData.data).map((key) => {
-    const champion = championsData.data[key];
-    return {
-      name: champion.name,
-      id: champion.id,
-      key: champion.key,
-      image: `https://ddragon.leagueoflegends.com/cdn/${lolVersion}/img/champion/${champion.image.full}`,
-    };
-  });
-
-  return champions;
+  return Object.values(data).map(({ id, key, name, image }) => ({
+    id,
+    key,
+    name,
+    image: `https://ddragon.leagueoflegends.com/cdn/${lolVersion}/img/champion/${image.full}`,
+  }));
 }
 
 /**
@@ -106,6 +69,5 @@ export async function getChampionsByVersion(lolVersion: string): Promise<TChampi
  * @returns {Promise<TChampion[]>} A promise with the list of latest champions.
  */
 export async function getLatestChampions(): Promise<TChampion[]> {
-  const latestVersion = await getLatestLolVersion();
-  return getChampionsByVersion(latestVersion);
+  return getChampionsByVersion(await getLatestLolVersion());
 }

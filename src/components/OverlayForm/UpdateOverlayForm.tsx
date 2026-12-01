@@ -1,32 +1,23 @@
 'use client';
 
-import { updateOverlayAction } from '@/lib/overlayActions';
+import { updateOverlay } from '@/lib/overlayActions';
 import type { TOverlay } from '@/types/OverlayType';
 import { useState } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { OverlayForm } from './OverlayForm';
 
-type UpdateOverlayFormProps = {
-  id: string;
-  overlay: TOverlay;
-};
-
 type UpdateStatus = { success: boolean; error?: string } | 'loading';
 
-export function UpdateOverlayForm({ id, overlay }: Readonly<UpdateOverlayFormProps>) {
+export function UpdateOverlayForm({ id, overlay }: Readonly<{ id: string; overlay: TOverlay }>) {
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus | null>(null);
 
   const onSubmit: SubmitHandler<TOverlay> = async (data) => {
     try {
       setUpdateStatus('loading');
-
-      const result = await updateOverlayAction(id, data);
-
-      if (result.success) {
-        setUpdateStatus({ success: true });
-      } else {
-        setUpdateStatus({ success: false, error: result.error || 'Failed to update overlay' });
-      }
+      const updated = await updateOverlay(id, data);
+      setUpdateStatus(
+        updated ? { success: true } : { success: false, error: 'Overlay not found or expired' },
+      );
     } catch (error) {
       console.error('Error updating overlay:', error);
       setUpdateStatus({ success: false, error: 'Failed to update overlay' });
@@ -42,7 +33,7 @@ export function UpdateOverlayForm({ id, overlay }: Readonly<UpdateOverlayFormPro
         submitLabel={isUpdating ? 'Updating...' : 'Update Overlay'}
         defaultValues={overlay}
       />
-      {updateStatus && updateStatus !== 'loading' && (
+      {updateStatus && !isUpdating && (
         <div
           className={`mt-4 rounded-md p-3 ${updateStatus.success ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`}
         >

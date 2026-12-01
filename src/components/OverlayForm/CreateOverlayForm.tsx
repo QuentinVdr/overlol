@@ -11,16 +11,7 @@ export function CreateOverlayForm() {
 
   const handleSubmit: SubmitHandler<TOverlay> = async (data) => {
     try {
-      const result = await createOverlay(data);
-      if (result.success) {
-        if (result.data?.overlayId) {
-          router.push(`/${result.data.overlayId}`);
-        } else {
-          console.error('Error creating overlay: No overlay ID returned');
-        }
-      } else {
-        console.error('Error creating overlay:', result.error);
-      }
+      router.push(`/${await createOverlay(data)}`);
     } catch (error) {
       console.error('Error creating overlay:', error);
     }

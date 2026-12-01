@@ -37,11 +37,11 @@ export function ChampionField({
 
   const filteredChampions = useMemo(() => {
     const search = value.trim().toLowerCase();
-    if (!search) return champions ?? [];
-    return (champions ?? []).filter((champ) => champ.name.toLowerCase().includes(search));
+    if (!search) return champions;
+    return champions.filter((champ) => champ.name.toLowerCase().includes(search));
   }, [champions, value]);
 
-  const selectedChampion = champions?.find((champ) => champ.name === value);
+  const selectedChampion = champions.find((champ) => champ.name === value);
 
   useEffect(() => {
     if (!highlightedIndex) return;
@@ -64,7 +64,7 @@ export function ChampionField({
   const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
     onBlur(e);
     const typed = value.trim().toLowerCase();
-    const match = (champions ?? []).find((champ) => champ.name.toLowerCase() === typed);
+    const match = champions.find((champ) => champ.name.toLowerCase() === typed);
     setValue(name, match?.name ?? '', { shouldDirty: true, shouldValidate: true });
     setValue(imageName, match?.image ?? '', { shouldDirty: true, shouldValidate: true });
     setIsOpen(false);
@@ -101,7 +101,7 @@ export function ChampionField({
             alt=""
             width={20}
             height={20}
-            className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 rounded"
+            className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 rounded"
           />
         )}
         <input
@@ -112,7 +112,7 @@ export function ChampionField({
           aria-expanded={isOpen}
           aria-controls={listId}
           aria-activedescendant={highlighted ? `${listId}-${highlighted.id}` : undefined}
-          className={`grow rounded-lg border border-gray-300 bg-white py-1 pl-8 pr-2 shadow-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500`}
+          className={`grow rounded-lg border border-gray-300 bg-white py-1 pr-2 pl-8 shadow-sm transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500`}
           autoComplete="off"
           {...registerRest}
           onChange={(e) => {
