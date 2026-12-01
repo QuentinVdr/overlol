@@ -6,7 +6,7 @@ import { TRiotAccount } from '@/types/RiotAccountType';
 const kcLecPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC LEC Roster
   Canna: [{ riotPseudo: 'Katze', tagLine: 'myao' }],
-  SkewMond: [{ riotPseudo: 'G2 SkewMond', tagLine: '3327' }],
+  SkewMond: [{ riotPseudo: 'KC SkewMond', tagLine: '33275' }],
   Kyeahoo: [{ riotPseudo: 'kyeahOOOOOOOOOOO', tagLine: 'FFFFF' }],
   Caliste: [{ riotPseudo: 'KC NEXT ADKING', tagLine: 'EUW' }],
   Busio: [{ riotPseudo: 'basil', tagLine: 'fan' }],
@@ -15,23 +15,15 @@ const kcLecPlayerAccountList: { [key: string]: TRiotAccount[] } = {
 const kcbPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC Blue Roster
   Tao: [{ riotPseudo: 'xhtao', tagLine: '3100' }],
-  Yukino: [
-    { riotPseudo: 'kaoruko', tagLine: 'kawaii' },
-    { riotPseudo: 'Yukino7', tagLine: 'cat' },
-  ],
-  Kamiloo: [{ riotPseudo: 'KC Kamiloo', tagLine: 'FIRE' }],
+  Oleg: [{ riotPseudo: 'OLEG INSEC', tagLine: 'OLEG' }],
+  Panda: [{ riotPseudo: 'KC NEXT MIDKING', tagLine: 'PANDA' }],
   Looki: [{ riotPseudo: 'Looki', tagLine: 'KCB' }],
-  Prime: [{ riotPseudo: 'KC Prime', tagLine: '6162' }],
+  Myrtus: [{ riotPseudo: 'Myrtus', tagLine: 'P38' }],
 };
 
 const kcbsPlayerAccountList: { [key: string]: TRiotAccount[] } = {
   // KC BS Roster
   Koala: [{ riotPseudo: 'Awful Things', tagLine: 'Koala' }],
-  Oleg: [
-    { riotPseudo: 'OLEG INSEC', tagLine: 'OLEG' },
-    { riotPseudo: 'OLEG FULLCLEAR', tagLine: 'CLEAR' },
-  ],
-  Panda: [{ riotPseudo: 'KC NEXT MIDKING', tagLine: 'PANDA' }],
   Gwen: [{ riotPseudo: 'ttv gwenーnlol', tagLine: 'zeri' }],
   Alaric: [{ riotPseudo: '140 6', tagLine: '2027' }],
 };

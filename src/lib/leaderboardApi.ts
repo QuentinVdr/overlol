@@ -30,7 +30,6 @@ async function getPlayerLeaderboardData(kcPlayer: string): Promise<TPlayerLeader
     try {
       return await fetchAccountInfo(account);
     } catch (error) {
-      log.error(`Failed to fetch data for ${account.riotPseudo}#${account.tagLine}:`, error);
       return null;
     }
   });
@@ -51,8 +50,10 @@ async function getPlayerLeaderboardData(kcPlayer: string): Promise<TPlayerLeader
 
   if (bestAccount) {
     bestAccount.playerName = kcPlayer;
+    log.info(`${kcPlayer} bestAccount:`, bestAccount);
+  } else {
+    log.error(`No valid account data found for ${kcPlayer}`);
   }
-  log.info(`${kcPlayer} bestAccount:`, bestAccount);
 
   return bestAccount;
 }
