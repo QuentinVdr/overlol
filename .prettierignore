@@ -1,3 +1,9 @@
 # Ignore artifacts:
 build
 coverage
+.next
+
+# Generated, never hand-formatted:
+pnpm-lock.yaml
+src/db/migrations
+.overlay-storage
