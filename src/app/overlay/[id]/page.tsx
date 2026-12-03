@@ -32,7 +32,7 @@ export default async function Overlay({ params }: Readonly<{ params: Promise<{ i
     );
   const hasSpecPortrait =
     isKnownKcPlayer &&
-    fs.existsSync(path.join(process.cwd(), 'public', 'players', `${kcPlayerSpec.name}.png`));
+    fs.existsSync(path.join(process.cwd(), 'public', 'players', `${kcPlayerSpec.name}.webp`));
 
   return (
     <>
@@ -40,10 +40,11 @@ export default async function Overlay({ params }: Readonly<{ params: Promise<{ i
       {hasSpecPortrait && (
         <div className="absolute bottom-0 left-[288px] h-[282px] w-[334px] overflow-hidden bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,hsl(217_60%_24%/0.9)_0%,hsl(217_60%_24%/0.6)_35%,hsl(217_65%_16%/0)_70%)]">
           <Image
-            src={`/players/${kcPlayerSpec.name}.png`}
+            src={`/players/${kcPlayerSpec.name}.webp`}
             alt={kcPlayerSpec.name}
             width="334"
             height="282"
+            loading="eager"
             className="absolute inset-0 -z-10"
           />
           <div
